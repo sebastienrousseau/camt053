@@ -1,6 +1,6 @@
 FROM python:3.12-slim@sha256:6c4dd321d176d61ea848dc8c73a4f7dbae8f70e0ee48bb411ea2f045b599fa8e AS base
 
-LABEL maintainer="Sebastien Rousseau <sebastian.rousseau@gmail.com>"
+LABEL maintainer="Sebastien Rousseau <sebastienrousseau@users.noreply.github.com>"
 LABEL description="Camt053 ISO 20022 camt Bank-to-Customer reversing-entry API"
 
 WORKDIR /app

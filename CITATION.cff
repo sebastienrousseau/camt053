@@ -11,7 +11,7 @@ abstract: >-
 authors:
   - family-names: Rousseau
     given-names: Sebastien
-    email: sebastian.rousseau@gmail.com
+    email: sebastienrousseau@users.noreply.github.com
 version: "0.0.26"
 date-released: "2026-11-09"
 # CFF 1.2.0 takes a list of SPDX identifiers; the code is available
