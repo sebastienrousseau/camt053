@@ -159,14 +159,19 @@ optional = true
 
 [tool.poetry.group.docs.dependencies]
 sphinx = ">=7,<9"
-pydata-sphinx-theme = ">=0.15,<0.25"
+pydata-sphinx-theme = {version = ">=0.15,<0.25", python = ">=3.11.5"}
 sphinx-autodoc-typehints = ">=1,<4"
 sphinx-design = ">=0.6,<0.8"
 myst-parser = ">=2,<6"
 # Advisory floor: soupsieve arrives through pydata-sphinx-theme's
-# beautifulsoup4; releases before 2.9 carry GHSA-gjv8-xp57-g29c and
-# GHSA-j934-xhv5-fg8f (polynomial-time ReDoS).
-soupsieve = ">=2.9"
+# beautifulsoup4. Releases before 2.9 carry GHSA-gjv8-xp57-g29c and
+# GHSA-j934-xhv5-fg8f, releases before 3.0.2 GHSA-6655-6qjp-jx7x and
+# GHSA-7g44-g9rc-x53w, and releases before 4.0.0 GHSA-mmhr-3c5m-f64f
+# (all ReDoS or unbounded recursion). Every fixed release needs Python
+# >= 3.11.5, so the theme and the floor are gated on it in this optional
+# group: no affected soupsieve can enter poetry.lock, and the runtime
+# package keeps ">=3.11".
+soupsieve = {version = ">=4.1.1", python = ">=3.11.5"}
 
 [build-system]
 requires = ["poetry-core"]
