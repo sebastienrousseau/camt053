@@ -136,6 +136,15 @@ class TestProfileV02:
         assert findings[0].severity == ProfileSeverity.ERROR
         assert findings[0].code == "CAMT.PROFILE.PARSE_FAILED"
 
+    def test_pre_cutover_has_no_error(self) -> None:
+        with mock.patch("camt053.profiles.v02.datetime") as mock_dt:
+            from datetime import datetime
+
+            mock_dt.now.return_value = datetime(2026, 1, 1, tzinfo=UTC)
+            findings = Profile_v02().validate(_wrap(_NS["02"]))
+        codes = [f.code for f in findings]
+        assert codes == ["CAMT.SCHEMA.DEPRECATED"]
+
     def test_post_cutover_adds_error(self) -> None:
         with mock.patch("camt053.profiles.v02.datetime") as mock_dt:
             from datetime import datetime
