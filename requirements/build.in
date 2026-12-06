@@ -20,9 +20,10 @@ anyio>=4.14.2
 virtualenv>=21.15.6
 # certifi GHSA-6q48-6c7w-9gw2 (emSign ECC Root CA - G3), fixed in 2026.10.19.
 certifi>=2026.10.19
-# filelock <= 4.2.0: GHSA-9vhv-jxww-xfm5, GHSA-567q-5qvw-pf92 and
-# GHSA-v4x8-3wr5-3wq8, fixed in 4.2.1.
-filelock>=4.2.1
+# filelock < 4.3.0: GHSA-jcf5-mpj4-xfg8 and 29 other advisories published
+# 2026-12-04, all fixed in 4.3.0 (earlier: GHSA-9vhv-jxww-xfm5,
+# GHSA-567q-5qvw-pf92 and GHSA-v4x8-3wr5-3wq8, fixed in 4.2.1).
+filelock>=4.3.0
 # msgpack GHSA-j586-36cw-2gc2 (CVE-2026-114613), via Poetry's
 # cachecontrol: the C extension leaks a rejected map value and can drop
 # a stale reference; fixed in 1.2.3.
