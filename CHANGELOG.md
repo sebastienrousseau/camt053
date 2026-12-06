@@ -18,6 +18,18 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   ceilings, and a new check fails if either file goes missing.
 - The copy also catches up with the canonical one: the release-workflow
   check accepts a published GitHub release as well as a tag push.
+- Dependency updates folded from Dependabot (#214, #215, #218, #224):
+  certifi 2026.11.20, fastapi 0.165.2, httpx 0.29.0, httpx2 2.18.0,
+  lxml 6.2.1, opentelemetry-api 1.46.1, pydantic 2.14.4, pyyaml 6.0.4
+  and uvicorn 0.55.0 at runtime; hypothesis, mutmut, packaging,
+  pylint, ruff, sphinx 9, sphinx-design 0.8.0 and complexipy 9.0.0 in
+  the dev and docs groups; dulwich 1.2.22, poetry 2.5.2 and virtualenv
+  21.16.0 in `requirements/build.txt`; and a new digest for the
+  ClusterFuzzLite base image.
+- complexipy 9 scores cognitive complexity differently and raised two
+  baselined functions. `build_reversal_record` moves its balance
+  fields into a helper and `filter_entries` merges a nested test, with
+  unchanged output; the baseline shrinks for both.
 
 ### Security
 

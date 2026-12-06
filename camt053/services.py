@@ -697,9 +697,8 @@ def filter_entries(
             }
             if not any((c or "").upper() == wanted for c in codes):
                 return False
-        if wanted_status is not None:
-            if (entry.status or "").upper() != wanted_status:
-                return False
+        if wanted_status and (entry.status or "").upper() != wanted_status:
+            return False
         if after is not None or before is not None:
             booked = (entry.booking_date or "")[:10]
             if not booked:

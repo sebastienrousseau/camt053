@@ -136,7 +136,7 @@ types-defusedxml = "^0.7.0"
 types-setuptools = ">=65,<85"
 hypothesis = "^6.0.0"
 mutmut = "^3.0.0"
-sphinx = ">=7,<9"
+sphinx = ">=7,<10"
 sphinx-rtd-theme = ">=1,<4"
 sphinx-autodoc-typehints = ">=1,<4"
 twine = ">=6.2.0,<8"
@@ -154,16 +154,16 @@ httpx2 = ">=2.15,<3"
 # to the versions in requirements/complexity.txt, which the CI job uses,
 # so the metrics the tests see are the metrics the gate sees.
 radon = "6.0.1"
-complexipy = {version = "8.3.0", python = "<3.16"}
+complexipy = {version = "9.0.0", python = "<3.16"}
 
 [tool.poetry.group.docs]
 optional = true
 
 [tool.poetry.group.docs.dependencies]
-sphinx = ">=7,<9"
+sphinx = ">=7,<10"
 pydata-sphinx-theme = {version = ">=0.15,<0.25", python = ">=3.11.5"}
 sphinx-autodoc-typehints = ">=1,<4"
-sphinx-design = ">=0.6,<0.8"
+sphinx-design = ">=0.6,<0.9"
 myst-parser = ">=2,<6"
 # Advisory floor: soupsieve arrives through pydata-sphinx-theme's
 # beautifulsoup4. Releases before 2.9 carry GHSA-gjv8-xp57-g29c and
