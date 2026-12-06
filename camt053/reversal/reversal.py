@@ -41,7 +41,7 @@ from typing import Any
 
 from camt053.constants import reverse_credit_debit
 from camt053.exceptions import ReversalGenerationError
-from camt053.models import Entry, Statement
+from camt053.models import Balance, Entry, Statement
 from camt053.parse.reason_codes import describe_reason
 
 __all__ = [
@@ -131,6 +131,36 @@ def _no_match_error(reason_code: str | None) -> ReversalGenerationError:
     )
 
 
+def _first(*values: str | None) -> str:
+    """Return the first non-empty value, or an empty string."""
+    return next((value for value in values if value), "")
+
+
+def _balance_fields(
+    entry: Entry, statement: Statement, creation_date_time: str
+) -> dict[str, str]:
+    """Return the ``bal_*`` fields of a reversal record.
+
+    The camt.053 schema requires at least one balance; carry the source
+    statement's first balance, or synthesise a closing booked balance.
+    """
+    source = statement.balances[0] if statement.balances else Balance()
+    return {
+        "bal_type_code": source.type_code or "CLBD",
+        "bal_amount": source.amount or "0.00",
+        "bal_currency": _first(
+            source.currency,
+            statement.account.currency,
+            entry.currency,
+            "EUR",
+        ),
+        "bal_credit_debit": source.credit_debit_indicator or "CRDT",
+        "bal_date": _first(
+            source.date, entry.booking_date, creation_date_time, "1970-01-01"
+        )[:10],
+    }
+
+
 def build_reversal_record(
     entry: Entry,
     statement: Statement,
@@ -154,36 +184,12 @@ def build_reversal_record(
     reason = _entry_reason(entry)
     account = statement.account
     reversed_ind = reverse_credit_debit(entry.credit_debit_indicator or "CRDT")
-    # The camt.053 schema requires at least one balance; carry the source
-    # statement's first balance, or synthesise a closing booked balance.
-    source_balance = statement.balances[0] if statement.balances else None
-    bal_currency = (
-        (source_balance.currency if source_balance else None)
-        or account.currency
-        or entry.currency
-        or "EUR"
-    )
-    bal_date = (
-        (source_balance.date if source_balance else None)
-        or entry.booking_date
-        or creation_date_time
-        or "1970-01-01"
-    )[:10]
     return {
         "statement_msg_id": msg_id,
         "creation_date_time": creation_date_time,
         "statement_id": statement_id,
         "electronic_seq_nb": statement.electronic_seq_nb or "",
-        "bal_type_code": (source_balance.type_code if source_balance else None)
-        or "CLBD",
-        "bal_amount": (source_balance.amount if source_balance else None)
-        or "0.00",
-        "bal_currency": bal_currency,
-        "bal_credit_debit": (
-            source_balance.credit_debit_indicator if source_balance else None
-        )
-        or "CRDT",
-        "bal_date": bal_date,
+        **_balance_fields(entry, statement, creation_date_time),
         "account_id": account.iban or "",
         "account_id_other": account.other_id or "",
         "account_currency": account.currency or entry.currency or "",
