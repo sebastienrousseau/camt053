@@ -1,6 +1,6 @@
 [tool.poetry]
 name = "camt053"
-version = "0.0.26"
+version = "0.0.27"
 description = "Camt053 is a Python library for reading ISO 20022 camt Bank-to-Customer Statements (camt.053/052/054) and generating validated reversing entries by return reason code (e.g. AC04 Closed Account)."
 authors = ["Sebastien Rousseau <sebastienrousseau@users.noreply.github.com>"]
 license = "Apache-2.0 OR MIT"
@@ -111,11 +111,13 @@ packaging = ">=23"
 # other environment that happens to have pip-audit on PATH), but that
 # means the check never runs locally. CI installs its own hash-pinned
 # copy; this is for the pre-flight. filelock arrives through its
-# cachecontrol and is floored for GHSA-9vhv-jxww-xfm5,
-# GHSA-567q-5qvw-pf92 and GHSA-v4x8-3wr5-3wq8 (fixed in 4.2.1);
+# cachecontrol and is floored for GHSA-jcf5-mpj4-xfg8 and 29 other
+# advisories published 2026-12-04 (fixed in 4.3.0; earlier
+# GHSA-9vhv-jxww-xfm5, GHSA-567q-5qvw-pf92 and GHSA-v4x8-3wr5-3wq8,
+# fixed in 4.2.1);
 # msgpack, the same way, for GHSA-j586-36cw-2gc2 (fixed in 1.2.3).
 pip-audit = ">=2.7"
-filelock = ">=4.2.1"
+filelock = ">=4.3.0"
 msgpack = ">=1.2.3"
 lxml = ">=6.1.0,<7"
 pytest = ">=9.0.3,<10.0.0"
@@ -184,7 +186,7 @@ build-backend = "poetry.core.masonry.api"
 # unsatisfiable everywhere. Excluded as any generated file would be.
 [tool.black]
 line-length = 79
-extend-exclude = "tests/test_suite_conformance\\.py"
+extend-exclude = "tests/test_suite_conformance.*\\.py"
 target-version = ['py311']
 
 [tool.isort]
@@ -302,7 +304,7 @@ ignore = ["E501"]
 "__init__.py" = ["F401"]
 # Vendored and byte-pinned (see [tool.black]): its 3.10 tomli fallback
 # is fixed in the canonical copy, not here.
-"tests/test_suite_conformance.py" = ["UP036"]
+"tests/test_suite_conformance*.py" = ["UP036"]
 
 [tool.ruff.format]
 quote-style = "double"

@@ -5,6 +5,28 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.0.27] - 2026-12-06
+
+### Changed
+
+- The shared suite conformance file is split by theme into
+  `tests/test_suite_conformance.py` (versioning, the coverage gate, the
+  Python floor) and `tests/test_suite_conformance_tooling.py` (shipped
+  files, toolchain, CI), each within the 500-line file ceiling and each
+  with its own canonical stamp. Every assertion is unchanged;
+  `_dev_spec` is split into helpers to bring it under the complexity
+  ceilings, and a new check fails if either file goes missing.
+- The copy also catches up with the canonical one: the release-workflow
+  check accepts a published GitHub release as well as a tag push.
+
+### Security
+
+- `requirements/audit.in`, `build.in` and the dev group in
+  `pyproject.toml` floor `filelock >= 4.3.0`; `audit.txt`, `build.txt`
+  and `poetry.lock` carry 4.3.3 (they pinned 4.2.9), so none of the 30
+  filelock advisories published on 2026-12-04 (GHSA-jcf5-mpj4-xfg8 and
+  29 others, all fixed in 4.3.0) can resolve. Only filelock moved.
+
 ## [0.0.26] - 2026-11-09
 
 ### Changed (breaking)

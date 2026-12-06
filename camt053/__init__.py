@@ -1,6 +1,6 @@
 """The Python camt053 module."""
 
-__version__ = "0.0.26"
+__version__ = "0.0.27"
 
 from camt053.exceptions import (
     ReversalGenerationError,
