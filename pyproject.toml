@@ -6,7 +6,8 @@ authors = ["Sebastien Rousseau <sebastienrousseau@users.noreply.github.com>"]
 license = "Apache-2.0 OR MIT"
 readme = "README.md"
 repository = "https://github.com/sebastienrousseau/camt053"
-homepage = "https://sebastienrousseau.github.io/camt053/"
+homepage = "https://camt053.com/"
+documentation = "https://docs.camt053.com/"
 packages = [
     { include = "camt053" },
 ]
