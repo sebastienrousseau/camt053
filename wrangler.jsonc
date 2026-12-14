@@ -1,0 +1,29 @@
+// SPDX-License-Identifier: Apache-2.0 OR MIT
+// Serves the Sphinx documentation built into _site/ from Cloudflare
+// (Workers static assets). The top level deploys a preview to
+// workers.dev only; the production environment also takes over
+// docs.camt053.com.
+{
+  "name": "camt053-docs-preview",
+  "compatibility_date": "2026-11-30",
+  "main": "worker/notFound.js",
+  "assets": {
+    "directory": "./_site",
+    "binding": "ASSETS",
+    "run_worker_first": ["/404", "/404/"],
+    "html_handling": "auto-trailing-slash",
+    "not_found_handling": "404-page"
+  },
+  "send_metrics": false,
+  "workers_dev": true,
+  "preview_urls": false,
+  "env": {
+    "production": {
+      "name": "camt053-docs",
+      "workers_dev": false,
+      "routes": [
+        { "pattern": "docs.camt053.com/*", "zone_name": "camt053.com" }
+      ]
+    }
+  }
+}

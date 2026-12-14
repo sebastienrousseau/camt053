@@ -1,41 +1,47 @@
 name: Docs
 
-# Build the Sphinx documentation (API reference + Design History File) and,
-# on pushes to main, deploy it to GitHub Pages.
+# Build the Sphinx documentation (API reference + Design History File) and
+# deploy it to Cloudflare (Workers static assets), serving
+# docs.camt053.com. It replaces the GitHub Pages deploy that served the
+# manual at camt053.com, which becomes the product site
+# (sebastienrousseau/camt053.github.io).
 #
-# Pull requests BUILD ONLY (no deploy), so a PR validates that the docs build
-# cleanly without requiring Pages to be enabled on the repository.
+# - pull request: build the docs, then validate the Worker config with a
+#   dry run, no credentials.
+# - push to a feat/** branch (or a manual run off main): deploy a preview
+#   to workers.dev only (camt053-docs-preview).
+# - push to main: deploy production (camt053-docs, docs.camt053.com/*).
 #
-# The push job enables Pages automatically (configure-pages `enablement: true`),
-# so no manual Settings -> Pages step is required.
+# Deploys need the CLOUDFLARE_API_TOKEN and CLOUDFLARE_ACCOUNT_ID
+# repository secrets; wrangler.jsonc holds the Worker names and route.
 
 on:
   push:
-    branches: [main]
+    branches: [main, "feat/**"]
   pull_request:
     branches: [main]
+  workflow_dispatch:
 
-# Allow the deploy job to publish to GitHub Pages via OIDC.
 permissions:
   contents: read
 
-# Allow one concurrent deployment; queue (do not cancel) in-progress runs.
+# One deploy per ref at a time; queue (do not cancel) in-progress runs.
 concurrency:
-  group: pages
+  group: docs-${{ github.ref }}
   cancel-in-progress: false
+
+env:
+  WRANGLER_VERSION: "4.168.0"
 
 jobs:
   build:
     name: Build docs
     runs-on: ubuntu-latest
-    # `configure-pages` with `enablement: true` needs these to turn Pages on.
-    permissions:
-      contents: read
-      pages: write
-      id-token: write
     steps:
       - name: Checkout
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          persist-credentials: false
 
       - name: Set up Python
         uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
@@ -48,33 +54,34 @@ jobs:
         # sys.path), so no un-pinnable editable ``pip install -e .`` is needed.
         run: pip install --require-hashes -r requirements/docs.txt
 
-      - name: Configure Pages
-        # Only needed for the deploy path; harmless to skip on PRs.
-        # `enablement: true` turns GitHub Pages on (build_type=workflow) on the
-        # first run, so no manual Settings -> Pages step is required.
-        if: github.event_name == 'push'
-        uses: actions/configure-pages@45bfe0192ca1faeb007ade9deae92b16b8254a0d # v6.0.0
-        with:
-          enablement: true
-
       - name: Build the Sphinx documentation
         # -W turns warnings into errors so a broken build fails the PR check.
         run: sphinx-build -b html -W docs _site
 
       - name: Generate sitemap.xml and robots.txt
+        # Workers static assets serve x.html at /x and x/index.html at
+        # /x/ (html_handling "auto-trailing-slash"), so the sitemap lists
+        # those forms rather than URLs that answer with a redirect.
         run: |
           python3 -c '
           import pathlib
           site = pathlib.Path("_site")
+          base = "https://docs.camt053.com/"
+          def url(p):
+              rel = p.relative_to(site).as_posix()
+              if rel == "index.html":
+                  return base
+              if rel.endswith("/index.html"):
+                  return base + rel[: -len("index.html")]
+              return base + rel[: -len(".html")]
           urls = sorted(
-              "https://camt053.com/" if p.name == "index.html" and p.parent == site
-              else f"https://camt053.com/{p.relative_to(site).as_posix()}"
+              url(p)
               for p in site.rglob("*.html")
-              if not {"_static", "_sources", "genindex.html", "search.html"} & set(p.relative_to(site).parts)
+              if not {"_static", "_sources", "_modules", "genindex.html", "search.html", "py-modindex.html"} & set(p.relative_to(site).parts)
           )
           items = "\n".join(f"  <url>\n    <loc>{u}</loc>\n  </url>" for u in urls)
           (site / "sitemap.xml").write_text(f"<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<urlset xmlns=\"http://www.sitemaps.org/schemas/sitemap/0.9\">\n{items}\n</urlset>\n")
-          (site / "robots.txt").write_text("User-agent: *\nAllow: /\n\nSitemap: https://camt053.com/sitemap.xml\n")
+          (site / "robots.txt").write_text(f"User-agent: *\nAllow: /\n\nSitemap: {base}sitemap.xml\n")
           '
 
       - name: Check the author link on every page
@@ -90,25 +97,26 @@ jobs:
             exit 1
           fi
 
-      - name: Upload the Pages artifact
-        if: github.event_name == 'push'
-        uses: actions/upload-pages-artifact@fc324d3547104276b827a68afc52ff2a11cc49c9 # v5.0.0
-        with:
-          path: _site
+      - name: Dry run (preview and production)
+        if: github.event_name == 'pull_request'
+        run: |
+          npx --yes "wrangler@${WRANGLER_VERSION}" deploy --dry-run --env=""
+          npx --yes "wrangler@${WRANGLER_VERSION}" deploy --dry-run --env=production
 
-  deploy:
-    name: Deploy to GitHub Pages
-    # Deploy only on pushes to main, never on pull requests.
-    if: github.event_name == 'push'
-    needs: build
-    runs-on: ubuntu-latest
-    permissions:
-      pages: write
-      id-token: write
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
-    steps:
-      - name: Deploy
-        id: deployment
-        uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5.0.1
+      - name: Deploy preview (workers.dev)
+        if: github.event_name != 'pull_request' && github.ref != 'refs/heads/main'
+        uses: cloudflare/wrangler-action@953926a2e2182532811c01a25e53647d93bf07c0 # v4.1.3
+        with:
+          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          wranglerVersion: ${{ env.WRANGLER_VERSION }}
+          command: deploy --env=""
+
+      - name: Deploy production (docs.camt053.com)
+        if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+        uses: cloudflare/wrangler-action@953926a2e2182532811c01a25e53647d93bf07c0 # v4.1.3
+        with:
+          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          wranglerVersion: ${{ env.WRANGLER_VERSION }}
+          command: deploy --env=production

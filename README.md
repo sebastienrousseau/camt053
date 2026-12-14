@@ -13,7 +13,7 @@
 <p align="center">
   <a href="https://github.com/sebastienrousseau/camt053/actions"><img src="https://img.shields.io/github/actions/workflow/status/sebastienrousseau/camt053/ci.yml?style=for-the-badge&logo=github" alt="Build" height="28" /></a>
   <a href="https://pypi.org/project/camt053/"><img src="https://img.shields.io/pypi/v/camt053?style=for-the-badge&color=fc8d62&logo=python" alt="Registry" height="28" /></a>
-  <a href="https://sebastienrousseau.github.io/camt053/"><img src="https://img.shields.io/badge/docs-GitHub%20Pages-blue?style=for-the-badge&labelColor=555555&logo=readthedocs" alt="Docs" height="28" /></a>
+  <a href="https://docs.camt053.com/"><img src="https://img.shields.io/badge/docs-docs.camt053.com-blue?style=for-the-badge&labelColor=555555&logo=readthedocs" alt="Docs" height="28" /></a>
   <a href="https://scorecard.dev/viewer/?uri=github.com/sebastienrousseau/camt053"><img src="https://img.shields.io/ossf-scorecard/github.com/sebastienrousseau/camt053?style=for-the-badge&label=OpenSSF%20Scorecard&logo=openssf" alt="OpenSSF Scorecard" height="28" /></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-Apache--2.0%20OR%20MIT-blue.svg?style=for-the-badge" alt="License: Apache-2.0 OR MIT" height="28" /></a>
   <a href="https://github.com/sebastienrousseau/camt053/blob/main/docs/POLICIES.md"><img src="https://img.shields.io/badge/Python-3.11%2B-93450a.svg?style=for-the-badge&logo=python" alt="Python 3.11 or newer" height="28" /></a>
@@ -426,8 +426,9 @@ Report vulnerabilities according to [`SECURITY.md`](SECURITY.md).
 
 ## Documentation
 
-[User manual](https://sebastienrousseau.github.io/camt053/) ·
-[API reference](https://sebastienrousseau.github.io/camt053/api.html) ·
+[Website](https://camt053.com/) ·
+[User manual](https://docs.camt053.com/) ·
+[API reference](https://docs.camt053.com/api) ·
 [Developer guide](DEVELOPMENT.md) ·
 [Architecture](docs/ARCHITECTURE.md) ·
 [Family map](#the-camt053-ecosystem) ·

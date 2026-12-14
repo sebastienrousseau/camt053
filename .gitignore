@@ -48,3 +48,7 @@ camt053.egg-info/
 # Lint / type caches
 .mypy_cache/
 .ruff_cache/
+
+# Docs build output and the wrangler cache (docs Worker)
+_site/
+.wrangler/

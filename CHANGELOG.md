@@ -30,6 +30,22 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   baselined functions. `build_reversal_record` moves its balance
   fields into a helper and `filter_entries` merges a nested test, with
   unchanged output; the baseline shrinks for both.
+- The documentation moves from camt053.com to docs.camt053.com. The
+  Docs workflow now deploys the Sphinx build to a Cloudflare Worker
+  (`camt053-docs`, route `docs.camt053.com/*`; a `camt053-docs-preview`
+  Worker on workers.dev for feat branches) instead of GitHub Pages, and
+  its sitemap and robots.txt name the new host. camt053.com becomes the
+  product site, built from `sebastienrousseau/camt053.github.io`. The
+  package's homepage is https://camt053.com/ and a new documentation
+  URL is https://docs.camt053.com/, in `pyproject.toml`, `CITATION.cff`,
+  `camt053.constants.APP_DESCRIPTION` and the README.
+- Dependency updates folded from Dependabot (#219, #226, #227, #228,
+  #229, #230): codeql-action 4.39.5, cosign-installer 4.1.4,
+  sbom-action 0.24.4 and scorecard-action 2.6.0; a new digest for the
+  ClusterFuzzLite base image; idna 3.21, cryptography 51.0.1 (its range
+  in the `api` extra raised to `<52`) and types-setuptools
+  84.2.0.20261204; and cyclonedx-bom 9.0.2 in `requirements/sbom.txt`,
+  where the project takes it from (#230 had added it to `poetry.lock`).
 
 ### Security
 
