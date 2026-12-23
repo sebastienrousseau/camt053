@@ -137,9 +137,6 @@ types-defusedxml = "^0.7.0"
 types-setuptools = ">=65,<85"
 hypothesis = "^6.0.0"
 mutmut = "^3.0.0"
-sphinx = ">=7,<10"
-sphinx-rtd-theme = ">=1,<4"
-sphinx-autodoc-typehints = ">=1,<4"
 twine = ">=6.2.0,<8"
 types-jsonschema = "^4.26.0.20260109"
 # Advisory floors for tools that arrive transitively (twine and
@@ -161,11 +158,12 @@ complexipy = {version = "9.0.0", python = "<3.16"}
 optional = true
 
 [tool.poetry.group.docs.dependencies]
-sphinx = ">=7,<10"
-pydata-sphinx-theme = {version = ">=0.15,<0.26", python = ">=3.11.5"}
-sphinx-autodoc-typehints = ">=1,<4"
-sphinx-design = ">=0.6,<0.9"
-myst-parser = ">=2,<6"
+sphinx = {version = ">=9.2,<10", python = ">=3.13,<4.0"}
+pydata-sphinx-theme = {version = ">=0.16,<0.26", python = ">=3.13,<4.0"}
+sphinx-autodoc-typehints = {version = ">=3,<4", python = ">=3.13,<4.0"}
+sphinx-design = {version = ">=0.6,<0.9", python = ">=3.13,<4.0"}
+myst-parser = {version = ">=4,<6", python = ">=3.13,<4.0"}
+docutils = ">=0.23.1"
 # Advisory floor: soupsieve arrives through pydata-sphinx-theme's
 # beautifulsoup4. Releases before 2.9 carry GHSA-gjv8-xp57-g29c and
 # GHSA-j934-xhv5-fg8f, releases before 3.0.2 GHSA-6655-6qjp-jx7x and
