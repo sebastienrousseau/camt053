@@ -1,14 +1,18 @@
-.PHONY: help install dev test lint format type-check security complexity verify-versions demo clean docs docker smoke examples pip-compile
+.PHONY: help install man dev test lint format type-check security complexity verify-versions demo clean docs docker smoke examples pip-compile
 
 PYTHON ?= python3
 POETRY ?= poetry
+MAN_PYTHON ?= $(POETRY) run python
 
 help: ## Show this help message
 	@grep -E '^[a-zA-Z_-]+:.*?## .*$$' $(MAKEFILE_LIST) | sort | \
 		awk 'BEGIN {FS = ":.*?## "}; {printf "\033[36m%-20s\033[0m %s\n", $$1, $$2}'
 
+# GNUmakefile, which GNU make reads first, has the Unix install contract.
+ifndef GNUMAKEFILE_LOADED
 install: ## Install production dependencies
 	$(POETRY) install --only main
+endif
 
 dev: ## Install all dependencies (including dev)
 	$(POETRY) install
@@ -69,6 +73,9 @@ clean: ## Remove build artifacts and caches
 
 docs: ## Build Sphinx documentation
 	$(POETRY) run sphinx-build -b html docs/ docs/_build/html
+
+man: ## Generate the manual pages in build/man from the CLI definition
+	$(MAN_PYTHON) scripts/gen_cli_docs.py --out-dir $(or $(BUILD),build)
 
 docker: ## Build Docker image
 	docker build -t camt053:latest .

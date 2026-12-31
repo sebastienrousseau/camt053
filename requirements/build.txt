@@ -546,9 +546,9 @@ fastjsonschema==2.21.2 \
     --hash=sha256:1c797122d0a86c5cace2e54bf4e819c36223b552017172f32c5c024a6b77e463 \
     --hash=sha256:b1eb43748041c880796cd077f1a07c3d94e93ae84bba5ed36800a33554ae05de
     # via poetry
-filelock==4.3.3 \
-    --hash=sha256:91d2427a74e2a5e78a1c94fc348dc8803b5f3f64dc5d6e6bab10bad29278650f \
-    --hash=sha256:a03c1dac54ffe24bd0e8478b37aa19d8f89186a9ccc90e2acac88ad809deb3b3
+filelock==4.7.0 \
+    --hash=sha256:4683ff145006a0a568ae9ebcacedab5b7c36974ff1852beb8d24eb543b68769b \
+    --hash=sha256:e8bd243a446fc6d5b72beaf66ea9c8fe861b9c9282cd22866c41e9899182c076
     # via
     #   -r requirements/build.in
     #   cachecontrol
@@ -771,9 +771,9 @@ platformdirs==4.10.0 \
     #   findpython
     #   poetry
     #   virtualenv
-poetry==2.5.2 \
-    --hash=sha256:131d6a565f809436918a5aafed34e7013038fc73b4f7b64640dc278f14adc4ea \
-    --hash=sha256:fa8f10da214f180c11a55e0a468d4ca9d05d984c14de4d5c53e404fe4eec8215
+poetry==2.5.4 \
+    --hash=sha256:1471f7045aeb59baf819f1e15e2303b6922463863555475eaa2d5beb84748559 \
+    --hash=sha256:67e8fabef22de00dfaaeed1f1dcabf90c6229f7d548ab03f2e818be64077c62f
     # via -r requirements/build.in
 poetry-core==2.5.0 \
     --hash=sha256:81d04c9253b19d0604718268d781867c8f7b2128e5b25bbf1e84141eec6b89c4 \

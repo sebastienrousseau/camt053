@@ -5,6 +5,31 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.0.28] - 2026-12-31
+
+### Added
+
+- A manual page, `camt053(1)`. `make man` generates it from the Click
+  commands, with `scripts/gen_cli_docs.py`; what the parser does not know
+  (exit status, examples) is in `scripts/man_pages.py`. A test compares
+  the page with `--help`, in both directions and for every command.
+- `GNUmakefile`: `make install` and `make uninstall` with `PREFIX` and
+  `DESTDIR` for the launcher and its page, as in pain001. `make man-check`,
+  run in CI, installs into an empty folder and fails when a program has no
+  page or `man` gives a warning.
+
+### Changed
+
+- With GNU make, `make install` is now the Unix install. For the Python
+  dependencies, use `make dev` or `poetry install`.
+- Dependency updates folded from Dependabot (#241, #242, #243, #244), at
+  the newest version the ranges allow: fastapi 0.170.8, starlette 1.11.2
+  and pygments 2.21.1 at runtime; filelock 4.7.0, httpx2 2.18.4,
+  hypothesis 6.179.0, pylint 4.2.1, soupsieve 4.1.6 and
+  types-jsonschema 4.26.0.20261230 for development; poetry 2.5.4 and
+  filelock 4.7.0 in `requirements/build.txt`; codecov-action 7.2.0; and a
+  new digest for the ClusterFuzzLite base image.
+
 ## [0.0.27] - 2026-12-06
 
 ### Changed
