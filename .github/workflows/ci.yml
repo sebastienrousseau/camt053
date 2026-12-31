@@ -176,6 +176,11 @@ jobs:
       - name: Mypy
         run: poetry run mypy camt053/
 
+      # Installs into an empty folder; fails when a program has no manual
+      # page there or man says anything about it.
+      - name: Manual pages
+        run: make man-check
+
   security:
     name: Security Scan
     runs-on: ubuntu-latest

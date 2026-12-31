@@ -66,7 +66,7 @@
 python -m pip install camt053
 ```
 
-> **Latest release: v0.0.27**: namespace-agnostic camt.052/053/054 parsing and
+> **Latest release: v0.0.28**: namespace-agnostic camt.052/053/054 parsing and
 > one-shot reversing-entry generation, validated against the official ISO 20022
 > `camt.053.001.14` schema, for Python 3.11+, released with the whole suite at
 > one version.
@@ -85,7 +85,9 @@ The base install parses, validates and generates without the web stack;
 
 `fast` only changes speed: a document `lxml` accepts is one the pure-Python
 validator accepts too. The `camt053` command (the CLI) is installed with the
-package. The REST API ships as a container image built from the
+package. From a checkout, `make man` builds its manual page, and
+`make PREFIX=$HOME/.local install` installs the page and a launcher, so that
+`man camt053` works without a network. The REST API ships as a container image built from the
 [`Dockerfile`](Dockerfile); see the
 [deployment cookbook](docs/deployment-cookbook.md) for Compose, systemd and
 Kubernetes recipes.
@@ -165,8 +167,8 @@ and reverse with real commands and output.
 ## The camt053 ecosystem
 
 `camt053` is the core of six packages that release together at one version:
-every member ships the core's number, so `camt053-mcp 0.0.27` is meant for
-`camt053 0.0.27`. The wrappers, loaders and writer call the shared
+every member ships the core's number, so `camt053-mcp 0.0.28` is meant for
+`camt053 0.0.28`. The wrappers, loaders and writer call the shared
 `camt053.services` facade, so every interface behaves the same.
 `scripts/check_suite_consistency.py` checks PyPI daily and fails when a
 member disagrees.

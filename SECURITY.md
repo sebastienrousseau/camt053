@@ -12,8 +12,8 @@ security updates.
 
 | Version | Supported          |
 | ------- | ------------------ |
-| 0.0.27  | :white_check_mark: |
-| < 0.0.27 | :x:               |
+| 0.0.28  | :white_check_mark: |
+| < 0.0.28 | :x:               |
 
 ## Reporting a Vulnerability
 
