@@ -125,7 +125,8 @@ def test_every_installed_program_has_a_page() -> None:
 def test_page_and_help_list_the_same_options(program: str) -> None:
     parts = _page_parts(_page(program))
     overview = _run(program, "--help")
-    assert _help_options(overview) == _page_options(parts.pop(""))
+    options = parts.pop("")
+    assert _help_options(overview) == _page_options(options)
     assert _help_commands(overview) == set(parts)
     for command, part in parts.items():
         assert _help_options(_run(program, command, "--help")) == (
