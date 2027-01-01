@@ -3,7 +3,7 @@
 # targets in fuzz/ against the OSS-Fuzz Python base image.
 # Pinned by digest for supply-chain reproducibility; kept current by Dependabot
 # (docker ecosystem in .github/dependabot.yml). Tag: latest as of 2026-06-25.
-FROM gcr.io/oss-fuzz-base/base-builder-python@sha256:f0a6fbb1425d5b59cbcbb8ac3e0413e072d6a6a320bd81c5233fd2c79287aa8b
+FROM gcr.io/oss-fuzz-base/base-builder-python@sha256:3644bf12da09a918fcbb3aacfc55e137300169cac657a1e33be3008fa4787ccc
 
 COPY . $SRC/camt053
 WORKDIR $SRC/camt053
